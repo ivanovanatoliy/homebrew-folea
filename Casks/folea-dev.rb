@@ -1,6 +1,6 @@
 cask "folea-dev" do
-  version "e2f62c15aa87f0334218a07d1a93c5f63671bbec"
-  sha256 "de1ebdc4b9063ed653498d3fbc0e2a2c922b50724543a159b0c20ad0740b9f2d"
+  version "8adae3827ce2aa2c38b228ca043b903350342d9b"
+  sha256 "8d398d14d2739d82c0a205499d898a96fe5563401a512c450289338d46777cf4"
 
   url "https://github.com/ivanovanatoliy/folea/archive/#{version}.zip"
   name "folea"
@@ -15,10 +15,10 @@ cask "folea-dev" do
     env = {
       "CSC_IDENTITY_AUTO_DISCOVERY" => "false",
       "FOLEA_COMMIT_SHA"            => version.to_s,
-      "FOLEA_COMMIT_COUNT"          => "77",
-      "FOLEA_BUILD_TIMESTAMP"       => "20260725054031",
+      "FOLEA_COMMIT_COUNT"          => "78",
+      "FOLEA_BUILD_TIMESTAMP"       => "20260725060637",
       "FOLEA_SOURCE_BRANCH"         => "develop",
-      "FOLEA_WORKFLOW_RUN_URL"      => "https://github.com/ivanovanatoliy/folea/actions/runs/30146169247",
+      "FOLEA_WORKFLOW_RUN_URL"      => "https://github.com/ivanovanatoliy/folea/actions/runs/30146932355",
       "PATH"                        => "#{node_bin}:#{ENV.fetch("PATH")}",
     }
 
@@ -26,7 +26,7 @@ cask "folea-dev" do
                    args: ["scripts/prepare-development-build.mjs"], chdir: source, env: env
     system_command "#{node_bin}/npm", args: ["ci"], chdir: source, env: env
     system_command "#{node_bin}/npm",
-                   args: ["version", "0.0.0-git.20260725054031.c00000077.e2f62c1", "--no-git-tag-version", "--allow-same-version"],
+                   args: ["version", "0.0.0-git.20260725060637.c00000078.8adae38", "--no-git-tag-version", "--allow-same-version"],
                    chdir: source, env: env
     system_command "#{node_bin}/npm", args: ["run", "build"], chdir: source, env: env
     system_command "#{node_bin}/npx",
